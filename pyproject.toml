@@ -1,0 +1,13 @@
+[project]
+name = 'prompt-eval-runner'
+version = '0.1.0'
+description = 'Run prompt cases against a deterministic local stub and store exact-match scores in SQLite.'
+authors = [{ name = 'Owen Mercer' }]
+requires-python = '>=3.10'
+dependencies = []
+
+[project.scripts]
+evalrun = 'evalrun.cli:main'
+
+[tool.setuptools]
+packages = ['evalrun']
