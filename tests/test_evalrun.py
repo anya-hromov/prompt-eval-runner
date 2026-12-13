@@ -61,6 +61,11 @@ class ScoringTest(CaseFileMixin, unittest.TestCase):
             self.assertEqual(main([str(path), '--db', str(db)]), 1)
             self.assertEqual(latest_run(db)['total'], 3)
 
+    def test_missing_reply_placeholder_is_reported(self):
+        path = self.write_cases('[bad]\nprompt = Hi\nreply = Hello, {name}\nexpected = Hello, Ada\n')
+        with self.assertRaises(CaseError):
+            evaluate(load_cases(path), 'exact')
+
 
 class StoreTest(unittest.TestCase):
     def test_record_and_read_summary(self):
